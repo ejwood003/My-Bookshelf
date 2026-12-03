@@ -1,13 +1,20 @@
+# Real backend settings. Copy Secrets.example.plist to Secrets.plist and fill it in.
+**/Config/Secrets.plist
+
 # Xcode
+xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
-xcuserdata/
 *.xccheckout
 *.xcscmblueprint
 
-# macOS
+# Word lock files and macOS
+~$*
 .DS_Store
+
+# Project 1's local data file is never uploaded
+bookshelf-v1.json
 
 # Local conversion scratch (not part of the iOS app)
 _webapp/

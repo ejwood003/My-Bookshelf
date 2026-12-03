@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Bookshelf, Project 2: Storyboard</title>
+<style>
+  :root {
+    --paper: #F4EDE0; --surface: #FFFBF3; --ink: #2C241D; --soft: #6B5E52; --faint: #A39787;
+    --line: #DDD2BF; --wood: #8A5A36; --wood-d: #5E3B22; --back: #3A2A20;
+    --accent: #B5523B; --gold: #C99A2E; --olive: #6B7A4F; --blue: #4C6A8A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E9E2D3; color: var(--ink); font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  header.top { padding: 28px 40px 12px; }
+  header.top h1 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 30px; }
+  header.top p { margin: 4px 0; color: var(--soft); max-width: 900px; line-height: 1.45; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--soft); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  section.flow { padding: 18px 40px 8px; border-top: 1px solid #D4CAB6; }
+  section.flow h2 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 22px; }
+  section.flow > p { margin: 0 0 14px; color: var(--soft); font-size: 14px; max-width: 900px; line-height: 1.4; }
+  .strip { display: flex; flex-wrap: wrap; gap: 14px 6px; align-items: flex-start; }
+  figure.frame { margin: 0; width: 232px; display: flex; flex-direction: column; align-items: center; break-inside: avoid; }
+  figure.frame.wide { width: 548px; }
+  figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.35; color: var(--soft); text-align: left; width: 100%; padding: 0 4px; }
+  figcaption b { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  figcaption .tag { display: inline-block; background: var(--ink); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 11px; margin-right: 6px; }
+  .arrow { align-self: flex-start; margin-top: 190px; width: 74px; text-align: center; color: var(--accent); font-size: 11px; line-height: 1.25; }
+  .arrow b { display: block; font-size: 26px; line-height: 1; margin-top: 2px; }
+
+  /* Device frames */
+  .phone { width: 224px; height: 440px; border: 6px solid #1d1d1f; border-radius: 34px; background: var(--paper); position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  .pad { width: 540px; height: 372px; border: 8px solid #1d1d1f; border-radius: 22px; background: var(--paper); position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  .sb { height: 18px; flex: none; display: flex; justify-content: space-between; padding: 4px 16px 0; font-size: 8px; font-weight: 700; }
+  .nav { flex: none; padding: 2px 12px 4px; display: flex; justify-content: space-between; align-items: center; }
+  .nav h3 { margin: 0; font-family: Georgia, serif; font-size: 17px; }
+  .nav .tools { display: flex; gap: 6px; font-size: 9px; color: var(--accent); font-weight: 600; }
+  .nav.inline { justify-content: center; }
+  .nav.inline h3 { font-size: 12px; font-family: -apple-system, Arial, sans-serif; }
+  .nav .l, .nav .r { color: var(--accent); font-size: 10px; font-weight: 600; min-width: 36px; }
+  .nav .r { text-align: right; }
+  .content { flex: 1; padding: 4px 10px 8px; font-size: 10.5px; overflow: hidden; position: relative; }
+  .tabs { flex: none; height: 38px; border-top: 1px solid var(--line); background: var(--surface); display: flex; }
+  .tabs div { flex: 1; text-align: center; font-size: 7.5px; color: var(--faint); padding-top: 5px; }
+  .tabs div:before { content: ""; display: block; width: 13px; height: 11px; margin: 0 auto 2px; border-radius: 3px; background: var(--line); }
+  .tabs div.on { color: var(--accent); font-weight: 700; }
+  .tabs div.on:before { background: var(--accent); }
+
+  /* Parts */
+  .seg { display: flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; margin: 2px 0 8px; }
+  .seg span { flex: 1; text-align: center; padding: 4px 0; font-size: 10px; font-weight: 600; color: var(--accent); }
+  .seg span.on { background: var(--accent); color: #fff; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; margin-bottom: 7px; }
+  .card h4 { margin: 0 0 2px; font-size: 10.5px; }
+  .card p { margin: 0; color: var(--soft); font-size: 9px; }
+  .shelfbox { background: linear-gradient(var(--back), #2E2119); border: 2px solid var(--wood-d); border-radius: 5px; padding: 5px 6px 0; margin-bottom: 8px; }
+  .shelfbox .lab { display: flex; justify-content: space-between; color: #fff; font-size: 9.5px; font-weight: 700; margin-bottom: 3px; }
+  .shelfbox .lab em { font-style: normal; color: #E3D3B8; font-weight: 500; }
+  .books { display: flex; gap: 5px; align-items: flex-end; height: 52px; padding: 0 2px; position: relative; }
+  .plank { height: 6px; background: var(--wood); margin: 0 -8px; border-top: 2px solid #A9784F; }
+  .bk { position: relative; width: 30px; height: 44px; border-radius: 2px; flex: none; box-shadow: inset -3px 0 0 rgba(0,0,0,.18); }
+  .bk.lg { width: 56px; height: 84px; }
+  .bk.xl { width: 78px; height: 118px; }
+  .bk .bd { position: absolute; top: -5px; right: -4px; background: var(--surface); border-radius: 8px; font-size: 6.5px; font-weight: 700; padding: 0 3px; border: 1px solid var(--gold); color: var(--ink); white-space: nowrap; }
+  .bk .ck { position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid var(--faint); }
+  .bk .ck.on { background: var(--accent); border-color: var(--accent); }
+  .bk .ck.on:after { content: "\2713"; color: #fff; font-size: 8px; position: absolute; left: 1.5px; top: -2px; }
+  .c1 { background: #B5523B; } .c2 { background: #6B7A4F; } .c3 { background: #4C6A8A; } .c4 { background: #8A5A8F; }
+  .c5 { background: #C99A2E; } .c6 { background: #3E8E8A; } .c7 { background: #A0603A; } .c8 { background: #5F6B77; }
+  .row { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; margin-bottom: 5px; }
+  .row .t { flex: 1; min-width: 0; }
+  .row .t b { display: block; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t span { color: var(--soft); font-size: 8.5px; }
+  .circ { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--faint); flex: none; }
+  .circ.on { background: var(--olive); border-color: var(--olive); position: relative; }
+  .circ.on:after { content: "\2713"; color: #fff; font-size: 9px; position: absolute; left: 2px; top: -1px; }
+  .btn { display: block; text-align: center; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 10px; margin: 6px 0; }
+  .btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.d { color: var(--accent); border-color: var(--accent); }
+  .btn.sm { display: inline-block; padding: 3px 8px; margin: 0; font-size: 9px; border-radius: 8px; }
+  .field { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 7px; margin: 3px 0 6px; color: var(--faint); font-size: 10px; }
+  .field.bad { border-color: var(--accent); color: var(--ink); }
+  .lbl { font-size: 8.5px; color: var(--soft); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .err { color: var(--accent); font-size: 9px; margin: -3px 0 6px; }
+  .hint { color: var(--faint); font-size: 8.5px; margin: 2px 0 6px; }
+  .chip { display: inline-block; background: #E8DFCC; border-radius: 8px; padding: 1px 6px; font-size: 8px; color: var(--soft); }
+  .chip.g { background: #DDE5CF; color: #4C5A33; } .chip.a { background: #F2D9D1; color: var(--accent); }
+  .stars { color: var(--gold); letter-spacing: 1px; font-size: 12px; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.38); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 16px 16px 0 0; padding: 10px 11px 12px; box-shadow: 0 -4px 12px rgba(0,0,0,.2); font-size: 10px; }
+  .sheet h4 { margin: 0 0 6px; text-align: center; font-size: 11px; }
+  .dialog { position: absolute; left: 14px; right: 14px; top: 38%; background: var(--surface); border-radius: 14px; padding: 12px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .dialog h4 { margin: 0 0 4px; font-size: 12px; }
+  .dialog p { margin: 0 0 8px; color: var(--soft); font-size: 9px; }
+  .toast { position: absolute; left: 10px; right: 10px; bottom: 8px; background: rgba(44,36,29,.94); color: #fff; border-radius: 10px; padding: 7px 9px; font-size: 9.5px; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 10px; background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 6px; }
+  .bar .btn { flex: 1; margin: 0; }
+  .menu { position: absolute; background: var(--surface); border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.3); width: 150px; font-size: 10px; overflow: hidden; }
+  .menu div { padding: 6px 9px; border-bottom: 1px solid var(--line); }
+  .menu div:last-child { border: 0; }
+  .menu .dd { color: var(--accent); }
+  .swipe { position: absolute; right: 0; top: 0; bottom: 0; display: flex; }
+  .swipe span { display: flex; align-items: center; justify-content: center; width: 54px; font-size: 8.5px; font-weight: 700; color: #fff; text-align: center; }
+  .rel { position: relative; overflow: hidden; border-radius: 8px; margin-bottom: 5px; }
+  .toggle { width: 30px; height: 17px; border-radius: 9px; background: var(--line); position: relative; flex: none; }
+  .toggle:after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+  .toggle.on { background: var(--olive); } .toggle.on:after { left: 15px; }
+  .avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--wood); color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .center { text-align: center; }
+  .big { font-family: Georgia, serif; font-size: 20px; }
+  .ro { background: #E7EDF3; color: var(--blue); border-radius: 7px; padding: 3px 6px; font-size: 8.5px; font-weight: 600; text-align: center; margin-bottom: 6px; }
+  .cols { display: flex; flex: 1; min-height: 0; }
+  .cols .side { width: 190px; flex: none; border-right: 1px solid var(--line); padding: 4px 10px 6px; overflow: hidden; background: #F8F2E6; font-size: 10px; }
+  .cols .main { flex: 1; padding: 4px 12px 6px; overflow: hidden; font-size: 10px; }
+  .callout { position: absolute; background: var(--gold); color: var(--ink); font-size: 8.5px; font-weight: 700; padding: 2px 6px; border-radius: 8px; }
+  .keybox { margin: 4px 40px 30px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; max-width: 980px; font-size: 13px; line-height: 1.5; color: var(--soft); }
+  .keybox b { color: var(--ink); }
+  @media print { body { background: #fff; } section.flow { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>My Bookshelf, Project 2: Storyboard</h1>
+  <p>Screens and flows for the hosted, multi-user version of the app. Drawn as wireframes of the iPhone layout, with the iPad layouts where they differ. Each flow reads left to right, and the arrows say what the reader does to get to the next screen.</p>
+  <p>Matches <b>docs/PROJECT_SPEC.md</b> and <b>docs/PLAN.md</b>. Screens marked <b>existing</b> are carried over from Project 1 and only get small changes.</p>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>Action or primary button</span>
+    <span><i style="background:var(--olive)"></i>Finished / on</span>
+    <span><i style="background:var(--gold)"></i>Rating, badge</span>
+    <span><i style="background:var(--blue)"></i>Read-only view of someone else's shelves</span>
+  </div>
+</header>
+
+<!-- ============ FLOW A ============ -->
+<section class="flow">
+  <h2>A. Getting in: sign up, first run, sign in</h2>
+  <p>Signed-out readers see only these screens. A new account sees the one-time sample-shelf choice. It is final, and nothing offers it again.</p>
+  <div class="strip">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="content" style="padding-top:34px">
+          <div class="center big" style="margin-bottom:2px">My Bookshelf</div>
+          <div class="center hint" style="margin-bottom:12px">Sign in to see your books</div>
+          <div class="lbl">Email</div><div class="field">you@example.com</div>
+          <div class="lbl">Password</div><div class="field">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+          <div class="btn p">Sign in</div>
+          <div class="center hint" style="margin-top:10px">New here? <span style="color:var(--accent);font-weight:700">Create an account</span></div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">A1</span>Sign in</b>The first screen when signed out. Wrong email or password shows a clear message under the button.</figcaption>
+    </figure>
+    <div class="arrow">tap Create an account<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">Back</span><h3 style="font-size:14px">Create account</h3><span class="r"></span></div>
+        <div class="content">
+          <div class="lbl">Email</div><div class="field">grader@example.com</div>
+          <div class="lbl">Username</div><div class="field bad">maria</div>
+          <div class="err">That username is already taken.</div>
+          <div class="lbl">Password</div><div class="field">&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+          <div class="err">Use at least 8 characters.</div>
+          <div class="hint">Usernames are 3 to 20 letters, digits or underscores, and can't be changed later. Your email is never shown to anyone.</div>
+          <div class="btn p">Create account</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">A2</span>Sign up, with errors</b>Username availability is checked before the account is created. The password rule shows live.</figcaption>
+    </figure>
+    <div class="arrow">fix both, tap Create account<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="content" style="padding-top:26px">
+          <div class="center big">Welcome, maria_r</div>
+          <div class="center hint" style="margin-bottom:10px">How would you like to start?</div>
+          <div class="card" style="border:2px solid var(--accent)">
+            <div style="display:flex;gap:4px;margin-bottom:5px"><div class="bk c1" style="height:34px;width:22px"></div><div class="bk c2" style="height:34px;width:22px"></div><div class="bk c3" style="height:34px;width:22px"></div><div class="bk c5" style="height:34px;width:22px"></div></div>
+            <h4>Start with a sample shelf</h4><p>21 well-loved books with covers, ready to explore.</p>
+          </div>
+          <div class="card">
+            <h4>Start empty</h4><p>Add your own books one at a time.</p>
+          </div>
+          <div class="hint center" style="margin-top:8px">This choice is final. You can always add or delete books yourself.</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">A3</span>First-run choice</b>Shown once, to an account with no books. The sample shelf is added in one batch.</figcaption>
+    </figure>
+    <div class="arrow">pick Start with a sample shelf<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="shelfbox"><div class="lab">Currently Reading <em>2</em></div><div class="books"><div class="bk c3"><span class="bd">62%</span></div><div class="bk c2"><span class="bd">18%</span></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab">Want to Read <em>12</em></div><div class="books"><div class="bk c1"></div><div class="bk c5"></div><div class="bk c4"></div><div class="bk c6"></div><div class="bk c7"></div></div><div class="plank"></div></div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">A4</span>My Books, Queue</b>Lands here with the sample books. Queue is the default view. (Full detail in flow B.)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW B ============ -->
+<section class="flow">
+  <h2>B. My Books: Queue, layouts, and removing books</h2>
+  <p>The Queue is the three reading-status shelves, as in Project 1. The new parts are the Queue / Collection switch, the Select button and the delete confirmations. Delete works on any shelf.</p>
+  <div class="strip">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="card" style="display:flex;gap:7px;align-items:center"><div class="bk c3" style="width:20px;height:30px"></div><div><h4>Continue reading</h4><p>Piranesi, 62%</p></div></div>
+          <div class="shelfbox"><div class="lab">Currently Reading <em>2</em></div><div class="books"><div class="bk c3"><span class="bd">62%</span></div><div class="bk c2"><span class="bd">18%</span></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab">Want to Read <em>12</em></div><div class="books"><div class="bk c1"></div><div class="bk c5"></div><div class="bk c4"></div><div class="bk c6"></div><div class="bk c7"></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab">Finished <em>7</em></div><div class="books"><div class="bk c8"><span class="bd">&#9733; 5</span></div><div class="bk c2"><span class="bd">&#9733; 4</span></div><div class="bk c1"></div><div class="bk c3"></div></div><div class="plank"></div></div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">B1</span>Queue, bookcase <em>(existing, updated)</em></b>Drag a book to another shelf to move it. Press and hold a cover for its menu (B2).</figcaption>
+    </figure>
+    <div class="arrow">press and hold a cover<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="shelfbox"><div class="lab">Finished <em>7</em></div><div class="books"><div class="bk c8" style="transform:translateY(-6px)"><span class="bd">&#9733; 5</span></div><div class="bk c2"></div><div class="bk c1"></div></div><div class="plank"></div></div>
+          <div class="menu" style="left:34px; top:128px">
+            <div>Add to shelf&hellip;</div>
+            <div>Move to Want to Read</div>
+            <div>Edit rating and review</div>
+            <div class="dd">Delete from my books</div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">B2</span>Cover menu</b>Finished books also offer Add to shelf and review. Every book offers Delete from my books.</figcaption>
+    </figure>
+    <div class="arrow">View &rarr; Checklist<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="lbl" style="margin:2px 0 4px">Currently Reading &middot; 2</div>
+          <div class="row"><div class="circ"></div><div class="bk c3" style="width:18px;height:26px"></div><div class="t"><b>Piranesi</b><span>Susanna Clarke &middot; 62%</span></div></div>
+          <div class="lbl" style="margin:6px 0 4px">Finished &middot; 7</div>
+          <div class="rel"><div class="row" style="margin:0;transform:translateX(-84px);border-radius:8px"><div class="circ on"></div><div class="bk c8" style="width:18px;height:26px"></div><div class="t"><b>Station Eleven</b><span class="stars" style="font-size:9px">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div></div>
+            <div class="swipe"><span style="background:var(--blue)">Add to shelf</span><span style="background:var(--accent)">Delete</span></div></div>
+          <div class="row"><div class="circ on"></div><div class="bk c2" style="width:18px;height:26px"></div><div class="t"><b>The Remains of the Day</b><span class="stars" style="font-size:9px">&#9733;&#9733;&#9733;&#9733;</span></div></div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">B3</span>Queue, checklist <em>(existing, updated)</em></b>Tick to finish. Swipe left for Add to shelf (finished books) and Delete from my books.</figcaption>
+    </figure>
+    <div class="arrow">tap Select<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">Cancel</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">3 selected</h3><span class="r">All</span></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="shelfbox"><div class="lab">Want to Read <em>12</em></div><div class="books"><div class="bk c1"><span class="ck on"></span></div><div class="bk c5"><span class="ck"></span></div><div class="bk c4"><span class="ck on"></span></div><div class="bk c6"><span class="ck"></span></div><div class="bk c7"><span class="ck on"></span></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab">Finished <em>7</em></div><div class="books"><div class="bk c8"><span class="ck"></span></div><div class="bk c2"><span class="ck"></span></div><div class="bk c1"><span class="ck"></span></div></div><div class="plank"></div></div>
+        </div>
+        <div class="bar"><div class="btn d">Delete (3)</div></div>
+      </div>
+      <figcaption><b><span class="tag">B4</span>Select mode</b>Works in the bookcase and the checklist. Tap books to tick them. The tab bar is replaced by the action bar.</figcaption>
+    </figure>
+    <div class="arrow">tap Delete (3)<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">Cancel</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">3 selected</h3><span class="r">All</span></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="shelfbox"><div class="lab">Want to Read <em>12</em></div><div class="books"><div class="bk c1"><span class="ck on"></span></div><div class="bk c5"></div><div class="bk c4"><span class="ck on"></span></div><div class="bk c6"></div><div class="bk c7"><span class="ck on"></span></div></div><div class="plank"></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="dialog"><h4>Delete 3 books?</h4><p>They will be removed from your account, along with any shelves, ratings and reviews. This can't be undone.</p><div class="btn d" style="margin:3px 0">Delete 3 books</div><div class="btn" style="margin:3px 0">Cancel</div></div>
+      </div>
+      <figcaption><b><span class="tag">B5</span>Confirm</b>One confirmation names the count. A single book says "Delete this book?".</figcaption>
+    </figure>
+    <div class="arrow">confirm<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="shelfbox"><div class="lab">Want to Read <em>9</em></div><div class="books"><div class="bk c5"></div><div class="bk c6"></div><div class="bk c2"></div><div class="bk c8"></div></div><div class="plank"></div></div>
+          <div class="toast">3 books were removed from your collection</div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">B6</span>Done</b>The shelf updates, a toast confirms, and the change is saved to the account. A failed save shows an error and puts the books back.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW C ============ -->
+<section class="flow">
+  <h2>C. A book up close: card, rating, review, add to shelf</h2>
+  <p>Tapping any book opens its shelf as a deck of flip cards (existing). Finished books gain a review and Add to shelf. Book details themselves can't be edited.</p>
+  <div class="strip">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; Back</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">Finished</h3><span class="r">Shuffle</span></div>
+        <div class="content" style="padding:6px 14px">
+          <div class="card" style="height:330px;text-align:center;padding-top:20px">
+            <div class="bk xl c8" style="margin:0 auto 10px"></div>
+            <div style="font-family:Georgia,serif;font-size:14px;font-weight:700">Station Eleven</div>
+            <div style="color:var(--soft);margin-bottom:6px">Emily St. John Mandel</div>
+            <span class="chip g">Finished</span>
+          </div>
+          <div class="center hint">1 of 7 &middot; Tap the card to flip it over.</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">C1</span>Card front <em>(existing)</em></b>Previous and Next, swipe, or arrow keys move through the shelf.</figcaption>
+    </figure>
+    <div class="arrow">tap the card<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; Back</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">Finished</h3><span class="r">Shuffle</span></div>
+        <div class="content" style="padding:6px 10px">
+          <div class="card" style="height:370px;overflow:hidden">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:13px">Station Eleven</div>
+            <div style="color:var(--soft);margin-bottom:5px">Emily St. John Mandel</div>
+            <div style="margin-bottom:5px"><span class="chip">Fiction</span> <span class="chip">333 pages</span> <span class="chip">hopeful</span></div>
+            <p style="margin-bottom:6px">A touring troupe of actors crosses a world after the collapse&hellip;</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span class="lbl">Your rating</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+            <div style="background:var(--paper);border-radius:7px;padding:5px 6px;font-size:9px;color:var(--soft);margin-bottom:6px"><b style="color:var(--ink)">Your review</b><br>Quiet, sad and weirdly comforting&hellip;</div>
+            <div class="btn p" style="margin:3px 0">Edit review</div>
+            <div class="btn" style="margin:3px 0">Add to shelf&hellip;</div>
+            <div class="btn" style="margin:3px 0">Read it again</div>
+            <div class="btn d" style="margin:3px 0">Delete from my books</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">C2</span>Card back, finished <em>(updated)</em></b>New: review text, Edit review, Add to shelf, Delete from my books. Rating and review only appear on finished books.</figcaption>
+    </figure>
+    <div class="arrow">tap Edit review<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; Back</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">Finished</h3><span class="r"></span></div>
+        <div class="content"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="top:70px">
+          <div style="display:flex;justify-content:space-between;color:var(--accent);font-weight:600;margin-bottom:6px"><span>Cancel</span><span style="color:var(--ink);font-size:11px">Rating and review</span><span>Save</span></div>
+          <div class="center stars" style="font-size:22px;margin-bottom:6px">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <div class="field" style="height:110px;color:var(--ink);line-height:1.4">Quiet, sad and weirdly comforting. I read it twice in the same week and found new things each time&hellip;</div>
+          <div style="display:flex;justify-content:space-between"><span class="hint">Optional. A rating and a review are separate.</span><span class="hint">104 / 1000</span></div>
+          <div class="btn d" style="margin-top:6px">Clear review</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">C3</span>Rating and review sheet</b>Up to 1,000 characters. Clearing the review deletes it. Too-long text shows an inline error.</figcaption>
+    </figure>
+    <div class="arrow">back, tap Add to shelf&hellip;<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; Back</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">Finished</h3><span class="r"></span></div>
+        <div class="content"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="top:150px">
+          <h4>Add to shelf</h4>
+          <div class="row"><div class="circ on"></div><div class="t"><b>Favorites</b><span>6 books</span></div></div>
+          <div class="row"><div class="circ"></div><div class="t"><b>Beach reads</b><span>3 books</span></div></div>
+          <div class="row"><div class="circ on"></div><div class="t"><b>Book club</b><span>4 books</span></div></div>
+          <div class="row" style="color:var(--accent);font-weight:700"><span>+ New shelf&hellip;</span></div>
+          <div class="btn p">Done</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">C4</span>Add to shelf</b>Tick any number of Collection shelves, or create a new one without leaving. Only finished books get this.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW D ============ -->
+<section class="flow">
+  <h2>D. Collection: the reader's own shelves</h2>
+  <p>Collection shelves are for finished books. They are tags, so a book can be on several, and changing a book's reading status never moves it off a shelf.</p>
+  <div class="strip">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span>Queue</span><span class="on">Collection</span></div>
+          <div class="shelfbox"><div class="lab">Favorites <em>6 &middot; Edit</em></div><div class="books"><div class="bk c8"><span class="bd">&#9733; 5</span></div><div class="bk c2"><span class="bd">&#9733; 5</span></div><div class="bk c1"></div><div class="bk c3"></div><div class="bk c5"></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab">Beach reads <em>3 &middot; Edit</em></div><div class="books"><div class="bk c6"></div><div class="bk c7"></div><div class="bk c4"></div></div><div class="plank"></div></div>
+          <div class="btn" style="color:var(--accent)">+ New shelf</div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">D1</span>Collection</b>Same bookcase style as Queue. Only finished books appear. Up to 20 shelves.</figcaption>
+    </figure>
+    <div class="arrow">tap Edit<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content"></div>
+        <div class="scrim"></div>
+        <div class="sheet" style="top:150px">
+          <div style="display:flex;justify-content:space-between;color:var(--accent);font-weight:600;margin-bottom:6px"><span>Cancel</span><span style="color:var(--ink);font-size:11px">Rename shelf</span><span>Save</span></div>
+          <div class="lbl">Name</div><div class="field bad">Beach reads</div>
+          <div class="hint">1 to 40 characters. Each shelf name must be different.</div>
+          <div class="btn d">Delete shelf</div>
+          <div class="hint center">Deleting a shelf never deletes the books on it.</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">D2</span>Rename or delete a shelf</b>The same sheet, titled New shelf, creates one. A duplicate name shows an error.</figcaption>
+    </figure>
+    <div class="arrow">Save, then press and hold a book<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span>Queue</span><span class="on">Collection</span></div>
+          <div class="shelfbox"><div class="lab">Favorites <em>6 &middot; Edit</em></div><div class="books"><div class="bk c8"></div><div class="bk c1" style="transform:translateY(-8px) rotate(-4deg);box-shadow:0 5px 8px rgba(0,0,0,.5)"></div><div class="bk c2"></div><div class="bk c3"></div><div class="bk c5"></div></div><div class="plank"></div></div>
+          <div class="menu" style="left:40px; top:118px">
+            <div>Open book</div>
+            <div>Add to another shelf&hellip;</div>
+            <div>Remove from shelf</div>
+            <div class="dd">Delete from my books</div>
+          </div>
+          <div class="callout" style="left:12px;top:228px">Drag a book left or right to reorder. Order is saved.</div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">D3</span>Reorder and remove</b>Remove from shelf keeps the book (still Finished). Delete from my books removes it everywhere. Select also works here.</figcaption>
+    </figure>
+    <div class="arrow">first time, no shelves<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>My Bookshelf</h3><div class="tools"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content">
+          <div class="seg"><span>Queue</span><span class="on">Collection</span></div>
+          <div class="center" style="margin-top:60px">
+            <div class="big" style="font-size:16px">No shelves yet</div>
+            <div class="hint" style="margin:4px 14px 10px">Group the books you've finished into shelves of your own, like Favorites or Book club.</div>
+            <div class="btn p" style="margin:0 36px">Create your first shelf</div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">D4</span>Empty Collection</b>A friendly prompt instead of a blank screen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW E ============ -->
+<section class="flow">
+  <h2>E. Friends: find people, requests, and viewing shelves</h2>
+  <p>Friendship is mutual: one person asks and the other accepts. What you see on someone's shelves depends on whether they are a friend or public. Everything shown for another reader is read-only.</p>
+  <div class="strip">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>Friends</h3></div>
+        <div class="content">
+          <div class="field" style="margin-top:0">Search by username&hellip;</div>
+          <div class="lbl" style="margin:6px 0 4px">Requests &middot; 2</div>
+          <div class="row"><div class="avatar">T</div><div class="t"><b>@tomas_b</b><span>wants to be friends</span></div><span class="btn sm p">Accept</span><span class="btn sm">Decline</span></div>
+          <div class="row"><div class="avatar">J</div><div class="t"><b>@jules</b><span>wants to be friends</span></div><span class="btn sm p">Accept</span><span class="btn sm">Decline</span></div>
+          <div class="lbl" style="margin:8px 0 4px">Friends &middot; 3</div>
+          <div class="row"><div class="avatar">M</div><div class="t"><b>@maria</b><span>Private</span></div><span style="color:var(--faint)">&rsaquo;</span></div>
+          <div class="row"><div class="avatar">A</div><div class="t"><b>@alex_reads</b><span>Public</span></div><span style="color:var(--faint)">&rsaquo;</span></div>
+          <div class="row"><div class="avatar">P</div><div class="t"><b>@priya</b><span>Private</span></div><span style="color:var(--faint)">&rsaquo;</span></div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div class="on">Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">E1</span>Friends tab</b>Pending requests to accept or decline, then the friend list. Sent requests appear under the search field with a Cancel button.</figcaption>
+    </figure>
+    <div class="arrow">type in the search field<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>Friends</h3></div>
+        <div class="content">
+          <div class="field bad" style="margin-top:0">sam</div>
+          <div class="row"><div class="avatar">S</div><div class="t"><b>@sam_w</b><span class="chip a">Private</span></div><span class="btn sm p">Add</span></div>
+          <div class="row"><div class="avatar">S</div><div class="t"><b>@samantha</b><span class="chip g">Public</span></div><span class="btn sm p">Add</span></div>
+          <div class="row"><div class="avatar">S</div><div class="t"><b>@samir</b><span class="chip">Pending</span></div><span class="btn sm">Cancel</span></div>
+          <div class="row"><div class="avatar">M</div><div class="t"><b>@sam_the_man</b><span class="chip">Friends</span></div><span style="color:var(--faint)">&rsaquo;</span></div>
+          <div class="hint center" style="margin-top:8px">Search matches the start of a username, from 2 characters. It never shows email addresses, and it skips you.</div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div class="on">Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">E2</span>Search results</b>Each result shows its state: Add, Pending (with Cancel), Friends, and whether the account is Public or Private.</figcaption>
+    </figure>
+    <div class="arrow">open a friend or a public reader<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; Friends</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">@maria</h3><span class="r"></span></div>
+        <div class="content">
+          <div class="ro">Read-only. You're viewing maria's shelves.</div>
+          <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+          <div class="shelfbox"><div class="lab">Currently Reading <em>1</em></div><div class="books"><div class="bk c4"><span class="bd">35%</span></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab">Finished <em>9</em></div><div class="books"><div class="bk c8"><span class="bd">&#9733; 5</span></div><div class="bk c2"><span class="bd">&#9733; 3</span></div><div class="bk c1"><span class="bd">&#9733; 4</span></div><div class="bk c6"></div></div><div class="plank"></div></div>
+          <div class="hint center">Tap a book to read her rating and review. No goal, stats or recommendations are shown.</div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div class="on">Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">E3</span>A friend's shelves</b>Their Queue and Collection, in their order. No Select, no menus, no Add. A tapped book opens a read-only card (E4).</figcaption>
+    </figure>
+    <div class="arrow">tap a finished book<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; @maria</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">Finished</h3><span class="r"></span></div>
+        <div class="content" style="padding:6px 10px">
+          <div class="ro">Read-only</div>
+          <div class="card" style="height:330px;overflow:hidden">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:13px">The Remains of the Day</div>
+            <div style="color:var(--soft);margin-bottom:5px">Kazuo Ishiguro</div>
+            <div style="margin-bottom:5px"><span class="chip">Fiction</span> <span class="chip">258 pages</span></div>
+            <p style="margin-bottom:6px">A butler reflects on a life of service&hellip;</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span class="lbl">Maria's rating</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+            <div style="background:var(--paper);border-radius:7px;padding:5px 6px;font-size:9px;color:var(--soft)"><b style="color:var(--ink)">Maria's review</b><br>Slow, precise and heartbreaking. The last chapter stayed with me for days.</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">E4</span>A friend's book card</b>Cover, details, rating and written review, with no action buttons.</figcaption>
+    </figure>
+
+    <figure class="frame" style="margin-left:18px">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><span class="l">&lsaquo; Friends</span><h3 style="font-size:13px;font-family:-apple-system,Arial,sans-serif">@sam_w</h3><span class="r"></span></div>
+        <div class="content center" style="padding-top:60px">
+          <div class="avatar" style="width:46px;height:46px;font-size:20px;margin:0 auto 8px">S</div>
+          <div class="big" style="font-size:16px">@sam_w</div>
+          <div class="chip a" style="margin:6px 0">Private</div>
+          <div class="hint" style="margin:6px 14px 12px">Only friends can see this reader's shelves.</div>
+          <div class="btn p" style="margin:0 40px">Send friend request</div>
+          <div class="hint">Becomes "Request sent" with a Cancel option.</div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div class="on">Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">E5</span>A private reader, not yet a friend</b>Only the username and a Private label. Unfriending someone brings you back to this view.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW F ============ -->
+<section class="flow">
+  <h2>F. Profile: privacy and signing out</h2>
+  <p>New accounts start private. The toggle takes effect immediately for everyone, and signing out clears the local copy of the shelves.</p>
+  <div class="strip">
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>Profile</h3></div>
+        <div class="content">
+          <div class="center" style="margin:6px 0 10px"><div class="avatar" style="width:46px;height:46px;font-size:20px;margin:0 auto 4px">M</div><div class="big" style="font-size:16px">@maria_r</div></div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h4>Public account</h4><div class="toggle"></div></div>
+            <p style="margin-top:4px">Off: only your friends can see your shelves. On: any signed-in reader can.</p>
+          </div>
+          <div class="card"><h4>Friends</h4><p>3 friends &middot; 2 requests waiting</p></div>
+          <div class="hint">Your username can't be changed. Your email is never shown to other readers.</div>
+          <div class="btn d" style="margin-top:20px">Sign out</div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div class="on">Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">F1</span>Profile, private</b>The default. Turning the toggle on switches to F2.</figcaption>
+    </figure>
+    <div class="arrow">turn on Public account<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>Profile</h3></div>
+        <div class="content">
+          <div class="center" style="margin:6px 0 10px"><div class="avatar" style="width:46px;height:46px;font-size:20px;margin:0 auto 4px">M</div><div class="big" style="font-size:16px">@maria_r</div></div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h4>Public account</h4><div class="toggle on"></div></div>
+            <p style="margin-top:4px">Any signed-in reader can now view your shelves, read-only. Your goal and stats stay private.</p>
+          </div>
+          <div class="card"><h4>Friends</h4><p>3 friends &middot; 2 requests waiting</p></div>
+          <div class="btn d" style="margin-top:20px">Sign out</div>
+          <div class="toast">Your account is now public</div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div class="on">Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">F2</span>Profile, public</b>A toast confirms the change. If saving fails, the toggle snaps back with an error.</figcaption>
+    </figure>
+    <div class="arrow">tap Sign out<b>&rarr;</b></div>
+
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="content" style="padding-top:34px">
+          <div class="center big" style="margin-bottom:2px">My Bookshelf</div>
+          <div class="center hint" style="margin-bottom:12px">Sign in to see your books</div>
+          <div class="lbl">Email</div><div class="field">you@example.com</div>
+          <div class="lbl">Password</div><div class="field">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+          <div class="btn p">Sign in</div>
+        </div>
+      </div>
+      <figcaption><b><span class="tag">F3</span>Signed out</b>Back to A1. The local copy of this account's shelves is deleted from the device.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW G ============ -->
+<section class="flow">
+  <h2>G. iPad: where the layout changes</h2>
+  <p>Everything adapts through size classes. Friends is the one screen that is rebuilt: a two-column layout, with the friend list and search on the left and the selected shelf on the right. On iPhone it is a normal push, as in E1 and E3.</p>
+  <div class="strip">
+    <figure class="frame wide">
+      <div class="pad">
+        <div class="sb" style="padding-top:4px"><span>9:41</span><span>Wed Nov 11</span></div>
+        <div class="cols">
+          <div class="side">
+            <div class="nav" style="padding:0 0 4px"><h3>Friends</h3></div>
+            <div class="field" style="margin-top:0">Search by username&hellip;</div>
+            <div class="lbl" style="margin:4px 0 3px">Requests &middot; 2</div>
+            <div class="row"><div class="avatar">T</div><div class="t"><b>@tomas_b</b></div><span class="btn sm p">Accept</span></div>
+            <div class="lbl" style="margin:6px 0 3px">Friends &middot; 3</div>
+            <div class="row" style="border-color:var(--blue);background:#E9EFF5"><div class="avatar">M</div><div class="t"><b>@maria</b><span>Private</span></div></div>
+            <div class="row"><div class="avatar">A</div><div class="t"><b>@alex_reads</b><span>Public</span></div></div>
+            <div class="row"><div class="avatar">P</div><div class="t"><b>@priya</b><span>Private</span></div></div>
+          </div>
+          <div class="main">
+            <div class="nav" style="padding:0 0 4px"><h3 style="font-size:15px">@maria</h3></div>
+            <div class="ro">Read-only</div>
+            <div class="seg"><span class="on">Queue</span><span>Collection</span></div>
+            <div class="shelfbox"><div class="lab">Currently Reading <em>1</em></div><div class="books"><div class="bk c4"><span class="bd">35%</span></div></div><div class="plank"></div></div>
+            <div class="shelfbox"><div class="lab">Finished <em>9</em></div><div class="books"><div class="bk c8"><span class="bd">&#9733; 5</span></div><div class="bk c2"><span class="bd">&#9733; 3</span></div><div class="bk c1"><span class="bd">&#9733; 4</span></div><div class="bk c6"></div><div class="bk c7"></div><div class="bk c3"></div></div><div class="plank"></div></div>
+          </div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div>Progress</div><div class="on">Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">G1</span>Friends on iPad</b>Selecting a friend on the left fills the right column. Search results replace the friend list in the left column.</figcaption>
+    </figure>
+
+    <figure class="frame wide">
+      <div class="pad">
+        <div class="sb" style="padding-top:4px"><span>9:41</span><span>Wed Nov 11</span></div>
+        <div class="nav"><h3 style="font-size:20px">My Bookshelf</h3><div class="tools" style="font-size:11px"><span>Select</span><span>View</span><span>+</span></div></div>
+        <div class="content" style="padding:4px 18px">
+          <div class="seg" style="width:240px;margin:0 auto 8px"><span>Queue</span><span class="on">Collection</span></div>
+          <div class="shelfbox"><div class="lab" style="font-size:11px">Favorites <em>6 &middot; Edit</em></div><div class="books" style="height:62px;gap:9px"><div class="bk c8" style="width:38px;height:56px"><span class="bd">&#9733; 5</span></div><div class="bk c2" style="width:38px;height:56px"><span class="bd">&#9733; 5</span></div><div class="bk c1" style="width:38px;height:56px"></div><div class="bk c3" style="width:38px;height:56px"></div><div class="bk c5" style="width:38px;height:56px"></div><div class="bk c6" style="width:38px;height:56px"></div></div><div class="plank"></div></div>
+          <div class="shelfbox"><div class="lab" style="font-size:11px">Beach reads <em>3 &middot; Edit</em></div><div class="books" style="height:62px;gap:9px"><div class="bk c6" style="width:38px;height:56px"></div><div class="bk c7" style="width:38px;height:56px"></div><div class="bk c4" style="width:38px;height:56px"></div></div><div class="plank"></div></div>
+        </div>
+        <div class="tabs"><div class="on">My Books</div><div>What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">G2</span>Collection on iPad</b>The same bookcase, wider, with bigger covers. Nothing else is rebuilt for iPad.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FLOW H ============ -->
+<section class="flow">
+  <h2>H. Carried over from Project 1</h2>
+  <p>These two tabs keep working as before, now reading from the signed-in reader's books.</p>
+  <div class="strip">
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>What to Read</h3><div class="tools"><span>Deal</span></div></div>
+        <div class="content">
+          <div class="seg"><span class="on">Anything</span><span>Short</span><span>Familiar</span></div>
+          <div class="card" style="display:flex;gap:7px"><div class="bk c5" style="width:34px;height:50px"></div><div><h4>Circe</h4><p>Waiting the longest</p><div style="margin-top:4px"><span class="chip">I'll read this</span> <span class="chip">Save for later</span></div></div></div>
+          <div class="card" style="display:flex;gap:7px"><div class="bk c6" style="width:34px;height:50px"></div><div><h4>The Hobbit</h4><p>A short read</p><div style="margin-top:4px"><span class="chip">I'll read this</span> <span class="chip">Save for later</span></div></div></div>
+          <div class="card" style="display:flex;gap:7px"><div class="bk c4" style="width:34px;height:50px"></div><div><h4>Klara and the Sun</h4><p>Matches your mood</p></div></div>
+        </div>
+        <div class="tabs"><div>My Books</div><div class="on">What to Read</div><div>Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">H1</span>What to Read <em>(existing)</em></b>Three picks from Want to Read, with a reason for each.</figcaption>
+    </figure>
+    <div class="arrow" style="margin-top:190px">I'll read this<b>&rarr;</b></div>
+    <figure class="frame">
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="nav"><h3>Progress</h3></div>
+        <div class="content">
+          <div class="card center"><div class="big">4 <span style="font-size:11px;color:var(--soft)">of 20</span></div><p>Yearly goal &middot; one book behind pace</p></div>
+          <div class="card"><h4>Piranesi</h4><p>Page 182 of 272 &middot; 62%</p><div style="height:8px;border-radius:4px;background:var(--line);margin:6px 0"><div style="width:62%;height:8px;border-radius:4px;background:var(--accent)"></div></div><div><span class="chip">&minus;1</span> <span class="chip">+1</span> <span class="chip">+25</span> <span class="chip a">Finished</span></div></div>
+          <div class="lbl" style="margin:6px 0 3px">Recently finished</div>
+          <div class="row"><div class="bk c8" style="width:16px;height:24px"></div><div class="t"><b>Station Eleven</b><span class="stars" style="font-size:9px">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div></div>
+        </div>
+        <div class="tabs"><div>My Books</div><div>What to Read</div><div class="on">Progress</div><div>Friends</div><div>Profile</div></div>
+      </div>
+      <figcaption><b><span class="tag">H2</span>Progress <em>(existing)</em></b>Goal ring, a card per book being read, and finished books. Finishing offers a rating, now with a review option.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="keybox">
+  <b>Screens to capture for the Nov 19 milestone</b> (frontend only, fake data): A1 to A4, B1 to B6, C1 to C4, D1 to D4, E1 to E5, F1 to F3, G1 and G2, H1 and H2. Take each on an iPhone simulator and an iPad simulator, and label the main features in the PDF or Loom.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+name: Keep Supabase awake
+
+# Free Supabase projects pause after about 7 days without activity. This asks the public
+# username_available function a harmless question once a day so the project never pauses.
+# It uses only the publishable key, which is safe to store as a GitHub secret.
+#
+# Setup (once): in the GitHub repo go to Settings > Secrets and variables > Actions and add
+#   Variable  SUPABASE_URL              https://<project-ref>.supabase.co
+#   Secret    SUPABASE_PUBLISHABLE_KEY  sb_publishable_...
+# GitHub switches scheduled workflows off after 60 days without repo activity: if that happens,
+# open the Actions tab and enable it again (or push any commit).
+
+on:
+  schedule:
+    - cron: "17 13 * * *" # every day at 13:17 UTC
+  workflow_dispatch: # "Run workflow" button, for testing
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ask the database a question
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Add SUPABASE_URL (variable) and SUPABASE_PUBLISHABLE_KEY (secret) first."
+            exit 1
+          fi
+          response=$(curl --silent --show-error --fail --max-time 30 --retry 3 \
+            --request POST "$SUPABASE_URL/rest/v1/rpc/username_available" \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
+            --header "Content-Type: application/json" \
+            --data '{"candidate":"keepalive_ping"}')
+          echo "Database answered: $response"
+          case "$response" in
+            true|false) ;;
+            *) echo "::error::Unexpected answer from the database."; exit 1 ;;
+          esac

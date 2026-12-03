@@ -1,0 +1,76 @@
+erDiagram
+    AUTH_USERS {
+        uuid id PK "Managed by Supabase Auth"
+        text email "Never shown to other users"
+        text encrypted_password "bcrypt hash, managed by Supabase"
+        jsonb raw_user_meta_data "Carries the chosen username at sign-up"
+    }
+
+    PROFILES {
+        uuid user_id PK, FK "References auth.users.id"
+        text username UK "3-20 chars, unique ignoring case, permanent"
+        boolean is_public "Default false (private)"
+        boolean first_run_done "Default false, set once the sample-shelf choice is made"
+        timestamptz created_at
+    }
+
+    BOOKS {
+        uuid user_id PK, FK "References profiles.user_id, cascade delete"
+        text id PK "Per-reader id, e.g. hobbit for seed books"
+        text title "1-200 chars"
+        text author "1-120 chars"
+        text genre
+        int page_count "1-10000"
+        text status "currentlyReading, wantToRead or finished"
+        int current_page
+        text blurb "Up to 500 chars"
+        text_array moods
+        text cover_palette
+        text cover_image_url "Optional"
+        timestamptz date_added
+        timestamptz date_started "Optional"
+        timestamptz date_finished "Optional"
+        int rating "Optional, 1-5, only set while finished"
+        text review "Optional, up to 1000 chars"
+        timestamptz review_updated_at "Optional"
+        timestamptz last_skipped_at "Optional"
+        int page_before_finishing "Optional"
+    }
+
+    COLLECTION_SHELVES {
+        uuid id PK
+        uuid user_id FK "References profiles.user_id, cascade delete"
+        text name "1-40 chars, unique per reader"
+        int position "Order of the shelf in Collection"
+        timestamptz created_at
+    }
+
+    SHELF_BOOKS {
+        uuid shelf_id PK, FK "References collection_shelves.id, cascade delete"
+        text book_id PK, FK "With user_id references books, cascade delete"
+        uuid user_id FK "Same reader as the shelf and the book"
+        int position "Saved manual order within the shelf"
+    }
+
+    READING_GOALS {
+        uuid user_id PK, FK "References profiles.user_id, cascade delete"
+        int year
+        int target_books "1-500"
+    }
+
+    FRIENDSHIPS {
+        uuid id PK
+        uuid requester_id FK "References profiles.user_id"
+        uuid addressee_id FK "References profiles.user_id"
+        text status "pending or accepted"
+        timestamptz created_at
+    }
+
+    AUTH_USERS ||--|| PROFILES : "has one"
+    PROFILES ||--o{ BOOKS : "owns"
+    PROFILES ||--o{ COLLECTION_SHELVES : "owns"
+    PROFILES ||--o| READING_GOALS : "sets one"
+    COLLECTION_SHELVES ||--o{ SHELF_BOOKS : "contains"
+    BOOKS ||--o{ SHELF_BOOKS : "is tagged on"
+    PROFILES ||--o{ FRIENDSHIPS : "sends as requester"
+    PROFILES ||--o{ FRIENDSHIPS : "receives as addressee"
