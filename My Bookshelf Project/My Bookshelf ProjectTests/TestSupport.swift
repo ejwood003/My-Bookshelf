@@ -154,6 +154,7 @@ final class FakeAuth: AuthService {
     var signInFailure: AuthFailure?
     var markDoneFailure: AuthFailure?
     var publicFailure: AuthFailure?
+    var deleteFailure: AuthFailure?
     var calls: [String] = []
 
     func restoreSession() async -> AccountProfile? { restored }
@@ -185,5 +186,10 @@ final class FakeAuth: AuthService {
     func markFirstRunDone() async throws(AuthFailure) {
         calls.append("markFirstRunDone")
         if let markDoneFailure { throw markDoneFailure }
+    }
+
+    func deleteAccount(password: String) async throws(AuthFailure) {
+        calls.append("deleteAccount")
+        if let deleteFailure { throw deleteFailure }
     }
 }

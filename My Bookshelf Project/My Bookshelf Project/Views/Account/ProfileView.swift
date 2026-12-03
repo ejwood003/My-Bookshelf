@@ -7,6 +7,7 @@ struct ProfileView: View {
     let social: SocialViewModel
 
     @State private var isConfirmingSignOut = false
+    @State private var isDeletingAccount = false
 
     var body: some View {
         NavigationStack {
@@ -70,6 +71,14 @@ struct ProfileView: View {
                 } footer: {
                     Text("Signing out clears the shelves stored on this device. Your account keeps them, and they'll be here when you sign back in.")
                 }
+
+                Section {
+                    Button("Delete account…", systemImage: "trash", role: .destructive) {
+                        isDeletingAccount = true
+                    }
+                } footer: {
+                    Text("Permanently erases your account, books, shelves, reviews and friendships. This can't be undone.")
+                }
             }
             .scrollContentBackground(.hidden)
             .background(Theme.pageBackground.ignoresSafeArea())
@@ -79,11 +88,95 @@ struct ProfileView: View {
                     Task { await session.signOut() }
                 }
             }
+            .sheet(isPresented: $isDeletingAccount, onDismiss: { session.finishAccountDeletion() }) {
+                DeleteAccountSheet(session: session)
+            }
         }
     }
 
     private var initial: String {
         session.username?.first.map { String($0).uppercased() } ?? "?"
+    }
+}
+
+/// The last step before an account is erased: say what goes, and ask for the password.
+private struct DeleteAccountSheet: View {
+    let session: SessionViewModel
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var password = ""
+    @State private var problem: String?
+    @FocusState private var passwordFocused: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Label("This permanently deletes your account.", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.red)
+                        .font(.headline)
+                    Text("Everything is erased from our servers right away, not hidden: your books, ratings and reviews, shelves, reading goal, friendships and friend requests, and your login. Nobody, including you, can get it back, and the username @\(session.username ?? "") becomes free for someone else.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.inkSoft)
+                }
+
+                Section {
+                    SecureField("Password", text: $password)
+                        .textContentType(.password)
+                        .focused($passwordFocused)
+                        .submitLabel(.done)
+                        .onSubmit(delete)
+                } header: {
+                    Text("Enter your password to confirm")
+                } footer: {
+                    if let problem {
+                        Text(problem).foregroundStyle(.red)
+                    }
+                }
+
+                Section {
+                    Button(role: .destructive, action: delete) {
+                        HStack {
+                            Text("Delete my account forever")
+                            if session.isWorking {
+                                Spacer()
+                                ProgressView()
+                            }
+                        }
+                    }
+                    .disabled(password.isEmpty || session.isWorking)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.pageBackground.ignoresSafeArea())
+            .navigationTitle("Delete account")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                        .disabled(session.isWorking)
+                }
+            }
+            .interactiveDismissDisabled(session.isWorking)
+            .onAppear { passwordFocused = true }
+        }
+        .presentationDetents([.large])
+    }
+
+    private func delete() {
+        guard !password.isEmpty, !session.isWorking else { return }
+        problem = nil
+        Task {
+            problem = await session.deleteAccount(password: password)
+            guard problem == nil else { return }
+            // The account is gone. Close this sheet first, then send the reader to the sign-in
+            // screen. (The sheet's onDismiss does the same; finishing twice is harmless.)
+            dismiss()
+            try? await Task.sleep(for: .milliseconds(450))
+            session.finishAccountDeletion()
+        }
     }
 }
 

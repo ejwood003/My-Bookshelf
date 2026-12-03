@@ -181,6 +181,41 @@ final class SessionViewModel {
         social.reset(for: nil)
     }
 
+    /// True once the server has erased the account but the screen hasn't moved on yet. It lets
+    /// the delete sheet close first, then `finishAccountDeletion()` shows the sign-in screen.
+    private(set) var isAccountDeleted = false
+
+    /// Permanently deletes the account and everything in it on the server. Returns the message
+    /// to show, or nil when it worked, after which the caller must close its screen and call
+    /// `finishAccountDeletion()` to go back to sign-in.
+    func deleteAccount(password: String) async -> String? {
+        guard !isWorking else { return nil }
+        guard !password.isEmpty else { return "Enter your password to confirm." }
+
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            try await service.deleteAccount(password: password)
+        } catch {
+            return error.localizedDescription
+        }
+        isAccountDeleted = true
+        return nil
+    }
+
+    /// After a successful delete: forgets everything on this device and shows the sign-in
+    /// screen. Safe to call more than once.
+    func finishAccountDeletion() {
+        guard isAccountDeleted else { return }
+        isAccountDeleted = false
+        // Nothing is sent first: the account is gone, so a queued change has nowhere to go.
+        profile = nil
+        settingsError = nil
+        phase = .signedOut
+        shelf.clearLocalShelf()
+        social.reset(for: nil)
+    }
+
     // MARK: Helpers
 
     /// Loads the reader's shelf, then shows the app, so it never opens on an empty shelf that is

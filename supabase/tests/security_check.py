@@ -254,7 +254,37 @@ ok("deleting a shelf leaves the books",
 ok("(book b5 is still there)", call("GET", "/rest/v1/books?select=id", token=token_a),
    lambda b: any(r["id"] == "b5" for r in b))
 
+print("\nDeleting an account (a full delete, not a flag)")
+refused("a signed-out visitor cannot delete an account", call("POST", "/rest/v1/rpc/delete_my_account", {}))
+# Give the account something of everything first, and make it public so a stranger could read it.
+call("POST", "/rest/v1/books", [book("d1", "finished", rating=4, review="Gone soon")], token=token_a, prefer="return=minimal")
+call("POST", "/rest/v1/collection_shelves", {"user_id": id_a, "name": "Doomed"}, token=token_a, prefer="return=minimal")
+call("PATCH", f"/rest/v1/profiles?user_id=eq.{id_a}", {"is_public": True}, token=token_a, prefer="return=minimal")
+call("POST", "/rest/v1/friendships", {"requester_id": id_a, "addressee_id": id_b, "status": "pending"},
+     token=token_a, prefer="return=minimal")
+ok("before: a stranger can read the account", call("GET", f"/rest/v1/books?user_id=eq.{id_a}&select=id", token=token_b),
+   lambda b: len(b) >= 1)
+ok("before: the stranger sees the incoming friend request",
+   call("GET", f"/rest/v1/friendships?requester_id=eq.{id_a}&select=status", token=token_b), lambda b: len(b) == 1)
+
+ok("a reader can delete their own account", call("POST", "/rest/v1/rpc/delete_my_account", {}, token=token_a))
+status, body = call("POST", "/auth/v1/token?grant_type=password", {"email": emails["a"], "password": "password123"})
+check("the deleted account can no longer sign in", status >= 400, f"{status} {str(body)[:100]}")
+empty("the books are gone", call("GET", f"/rest/v1/books?user_id=eq.{id_a}&select=id", token=token_b))
+empty("the shelves are gone", call("GET", f"/rest/v1/collection_shelves?user_id=eq.{id_a}&select=id", token=token_b))
+empty("the profile is gone", call("GET", f"/rest/v1/profiles?user_id=eq.{id_a}&select=user_id", token=token_b))
+empty("the friend request is gone", call("GET", f"/rest/v1/friendships?requester_id=eq.{id_a}&select=status", token=token_b))
+ok("the username is free again",
+   call("POST", "/rest/v1/rpc/username_available", {"candidate": names["a"]}), lambda b: b is True)
+ok("the other account is untouched",
+   call("GET", f"/rest/v1/profiles?user_id=eq.{id_b}&select=username", token=token_b),
+   lambda b: b == [{"username": names["b"]}])
+
+ok("the second account can be deleted too", call("POST", "/rest/v1/rpc/delete_my_account", {}, token=token_b))
+status, body = call("POST", "/auth/v1/token?grant_type=password", {"email": emails["b"], "password": "password123"})
+check("(and cannot sign in either)", status >= 400, f"{status} {str(body)[:100]}")
+
 passed = sum(results)
 print(f"\n{passed} of {len(results)} checks passed.")
-print(f"Test accounts left behind: {emails['a']}, {emails['b']}  (delete them in the Supabase dashboard)")
+print("Both test accounts were deleted by the test itself, so nothing is left behind.")
 sys.exit(0 if passed == len(results) else 1)

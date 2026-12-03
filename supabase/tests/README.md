@@ -10,9 +10,9 @@ python3 supabase/tests/security_check.py
 
 It reads the address and publishable key from `Secrets.plist` (or the `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` environment variables), creates two throwaway accounts through the public API, and tries to break each rule below. It prints `PASS` or `FAIL` for every check and exits with an error if any fail. It uses only the publishable key, so it can do nothing the app itself couldn't.
 
-Last run: 58 of 58 checks passed.
+Last full run: 58 of 58 checks passed. Account deletion added 14 more (72 in total); run `supabase/migrations/0005_delete_account.sql` in the SQL editor first, then run the script again to confirm all 72 pass.
 
-Each run leaves two accounts named `qa_<tag>_a` and `qa_<tag>_b` (emails `bookshelf.qa.<tag>.a@example.com`). The app can't delete accounts, so delete them in the Supabase dashboard under **Authentication > Users** when you're finished.
+The two throwaway accounts are named `qa_<tag>_a` and `qa_<tag>_b`. The run ends by deleting both through the same account-deletion function the app uses, so nothing is left behind. (Accounts left by older runs, before deletion existed, can be removed in the dashboard under **Authentication > Users**.)
 
 | # | Rule | Checked |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ Each run leaves two accounts named `qa_<tag>_a` and `qa_<tag>_b` (emails `booksh
 | 12 | Only the person asked can accept a request | yes |
 | 13 | Rules on data: a rating or shelf only for finished books, a page within the book, a review of up to 1,000 characters, a goal of up to 500 books, shelf names unique regardless of capitals | yes |
 | 14 | Deleting a book removes it from every shelf, and deleting a shelf keeps its books | yes |
+| 15 | Deleting an account is a full delete: the login stops working, and its books, shelves, profile and friend requests are gone, the username is free again, other accounts are untouched, and a signed-out visitor can't call it | yes (needs migration 0005) |
 
 ## 2. Dashboard settings (check by eye, once)
 
@@ -54,3 +55,4 @@ Use two simulators (or a simulator and the phone), signed in as two different ac
 7. A switches to **Public**. B can open A's shelves without being a friend. A switches back to **Private**.
 8. Turn on Airplane Mode and change a page number: an error appears and the page goes back. Turn it off and change it again: it saves.
 9. Sign out: the shelves disappear. Sign in again: they come back.
+10. On a spare account, open Profile > Delete account, enter a wrong password (it is refused and nothing is lost), then the right one. The app returns to sign-in, signing in with that email fails, and the account is gone from **Authentication > Users** and from the `profiles` table.

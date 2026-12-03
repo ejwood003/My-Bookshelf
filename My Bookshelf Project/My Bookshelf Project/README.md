@@ -16,6 +16,7 @@ An iOS app for keeping track of the books you own: what you're reading, what's w
 - **Create account** with an email, a unique username and a password of at least 8 characters. You are asked once: **Start with a sample shelf (21 books)** or **Start empty**.
 - **Sign in** from any device and your books, shelves and goal are there.
 - **Sign out** is on the Profile tab and clears this device's copy.
+- **Delete account** is at the bottom of the Profile tab. It asks for your password, then permanently erases the account, books, shelves, reviews, friendships and login from the server (a real delete, nothing is kept). It needs `supabase/migrations/0005_delete_account.sql` to have been run.
 
 Searching Open Library and saving changes both need an internet connection. Without one the app shows your last-loaded shelf and says so.
 
@@ -28,7 +29,7 @@ Searching Open Library and saving changes both need an internet connection. With
 - **Where a book lands:** a new book goes to the front of Want to Read or Currently Reading, and any book that starts being read (from the Add Book sheet, a drag, a menu, What to Read or the Progress screen) goes to the front of Currently Reading. Books added to a Collection shelf go at the end.
 - **Date finished:** choose it when you add a finished book or finish a book on the Progress screen, and change it later from a book's menu (Rate, review & date…). The Finished shelf starts in order of that date, newest first, until you arrange it yourself. The date also decides which year's goal the book counts toward.
 - **Reordering:** drag books to a new order on any Queue or Collection shelf (the Progress screen follows the Queue order), and move Collection shelves up and down from **⋯ > Reorder shelves…**.
-- **Profile** tab: public/private toggle and sign out.
+- **Profile** tab: public/private toggle, sign out and delete account.
 
 ## The three screens
 

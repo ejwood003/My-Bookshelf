@@ -130,6 +130,20 @@ final class SupabaseAuthService: AuthService {
         }
     }
 
+    func deleteAccount(password: String) async throws(AuthFailure) {
+        do {
+            guard let email = client.auth.currentUser?.email else { throw AuthFailure.notSignedIn }
+            // Prove it's really the owner. A wrong password stops here and nothing is touched.
+            _ = try await client.auth.signIn(email: email, password: password)
+            // Deletes the login and, by cascade, every row that belongs to it. See 0005.
+            try await client.rpc("delete_my_account").execute()
+        } catch {
+            throw AuthFailure(error)
+        }
+        // The server no longer knows this session, so only forget it on this device.
+        try? await client.auth.signOut(scope: .local)
+    }
+
     // MARK: Helpers
 
     /// If signing in worked but loading the profile didn't, a saved session without a profile

@@ -34,6 +34,7 @@ The app runs on iPhone and iPad. The backend is hosted on Supabase, and the data
 5. As a reader, I want to stay signed in when I close and reopen the app, so that I am not asked to sign in every time.
 6. As a reader, I want to sign out, so that nobody who picks up my phone can see or change my shelves.
 7. As a reader sharing a phone, I want my previous account's books to be removed from the device when I sign out, so that the next person to sign in does not see them.
+7a. As a reader, I want to permanently delete my account from my Profile, so that my books, reviews, friendships and login are really erased and not just hidden.
 8. As a reader, I want a clear message if the username or password is wrong, so that I know what to fix.
 9. As a reader, I want my email address never shown to anyone else, so that my contact details stay private.
 10. As a reader, I want my password to be stored securely, so that it is safe even if the database is exposed.

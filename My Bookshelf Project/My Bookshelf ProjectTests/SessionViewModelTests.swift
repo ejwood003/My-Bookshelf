@@ -194,4 +194,78 @@ struct SessionViewModelTests {
         #expect(session.profile == nil)
         #expect(shelf.books.isEmpty)
     }
+
+    // MARK: Deleting the account
+
+    @Test func deletingTheAccountErasesItAndReturnsToSignIn() async {
+        let auth = FakeAuth()
+        var stored = Bookshelf.empty()
+        stored.books = [makeBook("a")]
+        let remote = FakeRemote()
+        remote.stored = stored
+
+        let (session, _, _, shelf) = makeSession(auth: auth, remote: remote)
+        _ = await session.signIn(email: "reader@example.com", password: "password1")
+        #expect(shelf.books.count == 1)
+
+        #expect(await session.deleteAccount(password: "password1") == nil)
+        #expect(auth.calls.last == "deleteAccount")
+        #expect(session.isSignedIn)          // the screen hasn't moved yet: the sheet closes first
+
+        session.finishAccountDeletion()
+        session.finishAccountDeletion()      // harmless the second time
+        #expect(session.phase == .signedOut)
+        #expect(session.profile == nil)
+        #expect(shelf.books.isEmpty)      // nothing of the account stays on this device
+    }
+
+    @Test func deletingNeedsAPassword() async {
+        let (session, auth, _, _) = makeSession()
+        _ = await session.signIn(email: "reader@example.com", password: "password1")
+
+        #expect(await session.deleteAccount(password: "") != nil)
+        #expect(!auth.calls.contains("deleteAccount"))   // the server wasn't even asked
+        #expect(session.isSignedIn)
+    }
+
+    @Test func aWrongPasswordKeepsTheAccountAndTheShelf() async {
+        let auth = FakeAuth()
+        auth.deleteFailure = .invalidCredentials
+        var stored = Bookshelf.empty()
+        stored.books = [makeBook("a")]
+        let remote = FakeRemote()
+        remote.stored = stored
+
+        let (session, _, _, shelf) = makeSession(auth: auth, remote: remote)
+        _ = await session.signIn(email: "reader@example.com", password: "password1")
+
+        let message = await session.deleteAccount(password: "wrong")
+
+        #expect(message == AuthFailure.invalidCredentials.localizedDescription)
+        #expect(session.isSignedIn)
+        #expect(session.profile != nil)
+        #expect(shelf.books.count == 1)
+    }
+
+    @Test func aFailedDeleteCanBeTriedAgain() async {
+        let auth = FakeAuth()
+        auth.deleteFailure = .offline
+        let (session, _, _, _) = makeSession(auth: auth)
+        _ = await session.signIn(email: "reader@example.com", password: "password1")
+
+        #expect(await session.deleteAccount(password: "password1") != nil)
+        #expect(!session.isWorking)
+
+        auth.deleteFailure = nil
+        #expect(await session.deleteAccount(password: "password1") == nil)
+        session.finishAccountDeletion()
+        #expect(session.phase == .signedOut)
+    }
+
+    @Test func finishingWithoutADeleteDoesNothing() async {
+        let (session, _, _, _) = makeSession()
+        _ = await session.signIn(email: "reader@example.com", password: "password1")
+        session.finishAccountDeletion()
+        #expect(session.isSignedIn)
+    }
 }

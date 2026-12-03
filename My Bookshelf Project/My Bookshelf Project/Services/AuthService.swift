@@ -84,6 +84,9 @@ protocol AuthService {
     func signOut() async
     func setPublic(_ isPublic: Bool) async throws(AuthFailure)
     func markFirstRunDone() async throws(AuthFailure)
+    /// Permanently deletes the signed-in account and everything stored under it. The password
+    /// is checked first, so a phone left unlocked can't be used to erase someone's shelves.
+    func deleteAccount(password: String) async throws(AuthFailure)
 }
 
 /// Pretends to be a server: it accepts any email and password and remembers nothing. Used by
@@ -136,5 +139,9 @@ final class PreviewAuthService: AuthService {
 
     func markFirstRunDone() async throws(AuthFailure) {
         profile?.firstRunDone = true
+    }
+
+    func deleteAccount(password: String) async throws(AuthFailure) {
+        profile = nil
     }
 }

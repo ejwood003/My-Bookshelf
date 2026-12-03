@@ -48,13 +48,13 @@ The publishable key is designed to be shipped in an app; it can only do what the
 Only needed to host your own copy.
 
 1. Create a Supabase project. In **Authentication > Providers > Email**, turn **Confirm email** off and set the minimum password length to 8.
-2. In the **SQL Editor**, run the files in `supabase/migrations/` in order: `0001_init.sql` (tables, rules, row-level security, functions), `0002_set_shelf_books.sql`, `0003_set_shelf_order.sql`, `0004_book_order.sql`.
+2. In the **SQL Editor**, run the files in `supabase/migrations/` in order: `0001_init.sql` (tables, rules, row-level security, functions), `0002_set_shelf_books.sql`, `0003_set_shelf_order.sql`, `0004_book_order.sql`, `0005_delete_account.sql` (lets a reader permanently delete their own account).
 3. Put the project's URL and publishable key into `Secrets.plist` (above), and into the GitHub repo settings for the keep-alive job: variable `SUPABASE_URL` and secret `SUPABASE_PUBLISHABLE_KEY`.
 
 ## Testing
 
-- **Unit tests** (`My Bookshelf Project/My Bookshelf ProjectTests/`, Swift Testing, 158 tests). Run with Cmd+U in Xcode. They cover the book rules, form validation, backend settings, and the three view models (shelf, friends, session), including that a change the server refuses is undone. They use in-memory stand-ins for the server, so they need no network.
-- **Security checks** (`supabase/tests/`). `python3 supabase/tests/security_check.py` creates two throwaway accounts and tries to break every privacy and data rule against the live database (58 checks). `supabase/tests/README.md` also has the dashboard settings to confirm and a two-device pass to do by hand.
+- **Unit tests** (`My Bookshelf Project/My Bookshelf ProjectTests/`, Swift Testing, 163 tests). Run with Cmd+U in Xcode. They cover the book rules, form validation, backend settings, and the three view models (shelf, friends, session), including that a change the server refuses is undone. They use in-memory stand-ins for the server, so they need no network.
+- **Security checks** (`supabase/tests/`). `python3 supabase/tests/security_check.py` creates two throwaway accounts, deletes them at the end, and tries to break every privacy and data rule against the live database (72 checks, ending with the full deletion of both accounts). `supabase/tests/README.md` also has the dashboard settings to confirm and a two-device pass to do by hand.
 
 ## How it's built
 
