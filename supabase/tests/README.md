@@ -55,4 +55,5 @@ Use two simulators (or a simulator and the phone), signed in as two different ac
 7. A switches to **Public**. B can open A's shelves without being a friend. A switches back to **Private**.
 8. Turn on Airplane Mode and change a page number: an error appears and the page goes back. Turn it off and change it again: it saves.
 9. Sign out: the shelves disappear. Sign in again: they come back.
-10. On a spare account, open Profile > Delete account, enter a wrong password (it is refused and nothing is lost), then the right one. The app returns to sign-in, signing in with that email fails, and the account is gone from **Authentication > Users** and from the `profiles` table.
+10. Profile > Change password: a wrong current password is refused, a new password under 8 characters or equal to the old one is refused, and a good change works. Sign out and sign in with the new password (the old one no longer works).
+11. On a spare account, open Profile > Delete account, enter a wrong password (it is refused and nothing is lost), then the right one. The app returns to sign-in, signing in with that email fails, and the account is gone from **Authentication > Users** and from the `profiles` table.

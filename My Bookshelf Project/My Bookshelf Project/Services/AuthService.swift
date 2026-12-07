@@ -17,6 +17,7 @@ enum AuthFailure: LocalizedError {
     case emailTaken
     case invalidCredentials
     case weakPassword
+    case samePassword
     case offline
     case rateLimited
     case confirmationRequired
@@ -29,6 +30,7 @@ enum AuthFailure: LocalizedError {
         case .emailTaken: "An account with that email already exists. Try signing in instead."
         case .invalidCredentials: "That email and password don't match."
         case .weakPassword: "Passwords must be at least \(SignUpRules.minimumPasswordLength) characters."
+        case .samePassword: "Your new password must be different from your current one."
         case .offline: "Can't reach the server. Check your connection and try again."
         case .rateLimited: "Too many attempts. Wait a minute and try again."
         case .confirmationRequired: "Check your email to confirm your account, then sign in."
@@ -84,6 +86,9 @@ protocol AuthService {
     func signOut() async
     func setPublic(_ isPublic: Bool) async throws(AuthFailure)
     func markFirstRunDone() async throws(AuthFailure)
+    /// Changes the signed-in reader's password. The current password is checked first, so a
+    /// phone left unlocked can't be used to lock the owner out.
+    func changePassword(current: String, new: String) async throws(AuthFailure)
     /// Permanently deletes the signed-in account and everything stored under it. The password
     /// is checked first, so a phone left unlocked can't be used to erase someone's shelves.
     func deleteAccount(password: String) async throws(AuthFailure)
@@ -140,6 +145,8 @@ final class PreviewAuthService: AuthService {
     func markFirstRunDone() async throws(AuthFailure) {
         profile?.firstRunDone = true
     }
+
+    func changePassword(current: String, new: String) async throws(AuthFailure) {}
 
     func deleteAccount(password: String) async throws(AuthFailure) {
         profile = nil

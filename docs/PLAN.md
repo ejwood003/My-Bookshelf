@@ -33,7 +33,7 @@ Platform: SwiftUI, iOS 27.0 deployment target, iPhone and iPad. Backend: Supabas
 ## 3. Final design
 
 ### Accounts
-- Sign up with email, password (minimum 8 characters) and a username. Sign in. Sign out. Delete account (Profile; asks for the password, then permanently erases the login and everything under it).
+- Sign up with email, password (minimum 8 characters) and a username. Sign in. Sign out. Change password (Profile; asks for the current password first). Delete account (Profile; asks for the password, then permanently erases the login and everything under it).
 - Passwords are hashed by Supabase Auth (bcrypt, in its own `auth.users` table). The app never stores or sees a password.
 - Username: 3 to 20 characters (lowercase letters, digits, underscore), unique regardless of upper or lower case, permanent.
 - If a username is already taken, the sign-up form shows "That username is already taken". An availability check runs before sign-up. A database unique rule is the real guard, so two people signing up at once cannot both get it.
@@ -88,7 +88,7 @@ Platform: SwiftUI, iOS 27.0 deployment target, iPhone and iPad. Backend: Supabas
 - Five tabs on the bottom bar: **My Books, What to Read, Progress, Friends, Profile**.
 - Signed-out users see the sign-in screen instead of the tabs.
 - Friends: on iPad, a two-column layout (friend list and search on the left, the selected person's read-only shelf on the right). On iPhone, normal push navigation.
-- Profile: the private/public toggle, the username, Sign Out, and Delete account.
+- Profile: the private/public toggle, the username, Change password, Sign Out, and Delete account.
 - Everything else uses the existing adaptive layouts (size classes). iPad keeps the system's default tab bar behaviour.
 
 ## 4. Data model
@@ -228,7 +228,7 @@ Screenshot checklist (capture each on an iPhone simulator and an iPad simulator,
 
 ## 8. Testing
 
-- **Swift Testing target (built, 163 tests):** book rules (move, record page, reopen), draft validation, sign-up rules, backend settings, review length, friend-visibility logic, shelf and queue ordering, optimistic updates and rollback, the first-run choice, and sign-out. It runs against in-memory fakes of the three protocols.
+- **Swift Testing target (built, 166 tests):** book rules (move, record page, reopen), draft validation, sign-up rules, backend settings, review length, friend-visibility logic, shelf and queue ordering, optimistic updates and rollback, the first-run choice, and sign-out. It runs against in-memory fakes of the three protocols.
 - **Security checklist (built):** `supabase/tests/README.md` plus `supabase/tests/security_check.py`, which runs 72 checks with two throwaway accounts (deleted at the end) against the live database (the first 58 pass; the 14 for account deletion need migration 0005 run first). Run before each deadline. It checks that:
   - A private user cannot be read by strangers.
   - A friend can read.
@@ -284,6 +284,6 @@ Password reset, email verification, account deletion, username changes, blocking
 - [x] Real `SocialService`, privacy toggle, read-only shelves
 - [ ] Daily keep-alive GitHub Actions job: written and tested by hand; turns on once the repo is on GitHub and the variable and secret are added
 - [x] `supabase/tests/` security checklist and script (58 of 58 pass)
-- [ ] Swift Testing target: 163 tests written and passing outside Xcode; add the unit test target in Xcode and run Cmd+U
+- [ ] Swift Testing target: 166 tests written and passing outside Xcode; add the unit test target in Xcode and run Cmd+U
 - [x] README: deploy URL, run locally, placeholders, Simulator steps, trade-offs
 - [ ] Demo video, reinstall on iPhone (Dec 5 to 7), final ZIP (Dec 8)

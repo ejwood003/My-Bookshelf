@@ -130,6 +130,18 @@ final class SupabaseAuthService: AuthService {
         }
     }
 
+    func changePassword(current: String, new: String) async throws(AuthFailure) {
+        do {
+            guard let email = client.auth.currentUser?.email else { throw AuthFailure.notSignedIn }
+            // Prove it's the owner. A wrong current password stops here and nothing changes.
+            _ = try await client.auth.signIn(email: email, password: current)
+            // Auth hashes the new password; the app never stores it.
+            _ = try await client.auth.update(user: UserAttributes(password: new))
+        } catch {
+            throw AuthFailure(error)
+        }
+    }
+
     func deleteAccount(password: String) async throws(AuthFailure) {
         do {
             guard let email = client.auth.currentUser?.email else { throw AuthFailure.notSignedIn }
@@ -201,6 +213,8 @@ extension AuthFailure {
                     self = .emailTaken
                 case .weakPassword:
                     self = .weakPassword
+                case .samePassword:
+                    self = .samePassword
                 case .overRequestRateLimit, .overEmailSendRateLimit:
                     self = .rateLimited
                 default:

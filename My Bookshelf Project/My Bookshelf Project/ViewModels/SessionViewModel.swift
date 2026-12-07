@@ -181,6 +181,26 @@ final class SessionViewModel {
         social.reset(for: nil)
     }
 
+    /// Changes the password. Returns the message to show, or nil when it worked.
+    func changePassword(current: String, new: String, confirm: String) async -> String? {
+        guard !isWorking else { return nil }
+        guard !current.isEmpty else { return "Enter your current password." }
+        guard new.count >= SignUpRules.minimumPasswordLength else {
+            return AuthFailure.weakPassword.localizedDescription
+        }
+        guard new != current else { return AuthFailure.samePassword.localizedDescription }
+        guard new == confirm else { return "The new passwords don't match." }
+
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            try await service.changePassword(current: current, new: new)
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
     /// True once the server has erased the account but the screen hasn't moved on yet. It lets
     /// the delete sheet close first, then `finishAccountDeletion()` shows the sign-in screen.
     private(set) var isAccountDeleted = false

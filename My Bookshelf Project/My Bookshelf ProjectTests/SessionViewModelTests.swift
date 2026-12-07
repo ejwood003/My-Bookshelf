@@ -268,4 +268,43 @@ struct SessionViewModelTests {
         session.finishAccountDeletion()
         #expect(session.isSignedIn)
     }
+
+    // MARK: Changing the password
+
+    @Test func aPasswordChangeGoesToTheServer() async {
+        let (session, auth, _, _) = makeSession()
+        _ = await session.signIn(email: "reader@example.com", password: "oldpassword")
+
+        let message = await session.changePassword(current: "oldpassword", new: "newpassword", confirm: "newpassword")
+
+        #expect(message == nil)
+        #expect(auth.lastPasswordChange?.current == "oldpassword")
+        #expect(auth.lastPasswordChange?.new == "newpassword")
+        #expect(session.isSignedIn)      // stays signed in
+    }
+
+    @Test func thePasswordFormIsCheckedBeforeAskingTheServer() async {
+        let (session, auth, _, _) = makeSession()
+        _ = await session.signIn(email: "reader@example.com", password: "oldpassword")
+
+        #expect(await session.changePassword(current: "", new: "newpassword", confirm: "newpassword") != nil)
+        #expect(await session.changePassword(current: "oldpassword", new: "short", confirm: "short") != nil)
+        #expect(await session.changePassword(current: "oldpassword", new: "oldpassword", confirm: "oldpassword") != nil)
+        #expect(await session.changePassword(current: "oldpassword", new: "newpassword", confirm: "different1") != nil)
+        #expect(!auth.calls.contains("changePassword"))
+    }
+
+    @Test func aWrongCurrentPasswordIsReportedAndNothingChanges() async {
+        let auth = FakeAuth()
+        auth.passwordFailure = .invalidCredentials
+        let (session, _, _, _) = makeSession(auth: auth)
+        _ = await session.signIn(email: "reader@example.com", password: "oldpassword")
+
+        let message = await session.changePassword(current: "nope1234", new: "newpassword", confirm: "newpassword")
+
+        #expect(message == AuthFailure.invalidCredentials.localizedDescription)
+        #expect(auth.lastPasswordChange == nil)
+        #expect(session.isSignedIn)
+        #expect(!session.isWorking)
+    }
 }

@@ -8,6 +8,8 @@ struct ProfileView: View {
 
     @State private var isConfirmingSignOut = false
     @State private var isDeletingAccount = false
+    @State private var isChangingPassword = false
+    @State private var passwordWasChanged = false
 
     var body: some View {
         NavigationStack {
@@ -65,6 +67,20 @@ struct ProfileView: View {
                 }
 
                 Section {
+                    Button("Change password…", systemImage: "key") {
+                        passwordWasChanged = false
+                        isChangingPassword = true
+                    }
+                } header: {
+                    Text("Security")
+                } footer: {
+                    if passwordWasChanged {
+                        Label("Your password was changed.", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                    }
+                }
+
+                Section {
                     Button("Sign out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
                         isConfirmingSignOut = true
                     }
@@ -88,6 +104,9 @@ struct ProfileView: View {
                     Task { await session.signOut() }
                 }
             }
+            .sheet(isPresented: $isChangingPassword) {
+                ChangePasswordSheet(session: session) { passwordWasChanged = true }
+            }
             .sheet(isPresented: $isDeletingAccount, onDismiss: { session.finishAccountDeletion() }) {
                 DeleteAccountSheet(session: session)
             }
@@ -96,6 +115,100 @@ struct ProfileView: View {
 
     private var initial: String {
         session.username?.first.map { String($0).uppercased() } ?? "?"
+    }
+}
+
+/// Asks for the current password and the new one twice, then changes it.
+private struct ChangePasswordSheet: View {
+    let session: SessionViewModel
+    let onChanged: () -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var current = ""
+    @State private var new = ""
+    @State private var confirm = ""
+    @State private var problem: String?
+    @FocusState private var focus: Field?
+
+    private enum Field { case current, new, confirm }
+
+    private var canSave: Bool {
+        !current.isEmpty && !new.isEmpty && !confirm.isEmpty && !session.isWorking
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Current password") {
+                    SecureField("Current password", text: $current)
+                        .textContentType(.password)
+                        .focused($focus, equals: .current)
+                        .submitLabel(.next)
+                        .onSubmit { focus = .new }
+                }
+
+                Section {
+                    SecureField("New password", text: $new)
+                        .textContentType(.newPassword)
+                        .focused($focus, equals: .new)
+                        .submitLabel(.next)
+                        .onSubmit { focus = .confirm }
+                    SecureField("Confirm new password", text: $confirm)
+                        .textContentType(.newPassword)
+                        .focused($focus, equals: .confirm)
+                        .submitLabel(.done)
+                        .onSubmit(save)
+                } header: {
+                    Text("New password")
+                } footer: {
+                    if let problem {
+                        Text(problem).foregroundStyle(.red)
+                    } else {
+                        Text("At least \(SignUpRules.minimumPasswordLength) characters.")
+                    }
+                }
+
+                Section {
+                    Button(action: save) {
+                        HStack {
+                            Text("Change password")
+                            if session.isWorking {
+                                Spacer()
+                                ProgressView()
+                            }
+                        }
+                    }
+                    .disabled(!canSave)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.pageBackground.ignoresSafeArea())
+            .navigationTitle("Change password")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                        .disabled(session.isWorking)
+                }
+            }
+            .interactiveDismissDisabled(session.isWorking)
+            .onAppear { focus = .current }
+        }
+        .presentationDetents([.large])
+    }
+
+    private func save() {
+        guard canSave else { return }
+        problem = nil
+        Task {
+            problem = await session.changePassword(current: current, new: new, confirm: confirm)
+            if problem == nil {
+                onChanged()
+                dismiss()
+            }
+        }
     }
 }
 

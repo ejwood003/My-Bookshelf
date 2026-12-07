@@ -53,7 +53,7 @@ Only needed to host your own copy.
 
 ## Testing
 
-- **Unit tests** (`My Bookshelf Project/My Bookshelf ProjectTests/`, Swift Testing, 163 tests). Run with Cmd+U in Xcode. They cover the book rules, form validation, backend settings, and the three view models (shelf, friends, session), including that a change the server refuses is undone. They use in-memory stand-ins for the server, so they need no network.
+- **Unit tests** (`My Bookshelf Project/My Bookshelf ProjectTests/`, Swift Testing, 166 tests). Run with Cmd+U in Xcode. They cover the book rules, form validation, backend settings, and the three view models (shelf, friends, session), including that a change the server refuses is undone. They use in-memory stand-ins for the server, so they need no network.
 - **Security checks** (`supabase/tests/`). `python3 supabase/tests/security_check.py` creates two throwaway accounts, deletes them at the end, and tries to break every privacy and data rule against the live database (72 checks, ending with the full deletion of both accounts). `supabase/tests/README.md` also has the dashboard settings to confirm and a two-device pass to do by hand.
 
 ## How it's built
